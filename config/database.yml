@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: localhost
+  username: postgres
+  password: postgres
+  timeout: 5000
+
+development:
+  <<: *default
+  database: shuru_karo_antakshari_development
+
+test:
+  <<: *default
+  database: shuru_karo_antakshari_test
+
+production:
+  <<: *default
+  database: shuru_karo_antakshari_production
+  username: <%= Rails.application.credentials.pg_username %>
+  password: <%= Rails.application.credentials.pg_password %>
